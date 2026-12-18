@@ -33,8 +33,8 @@ function renderProducts() {
   const sortValue = sortSelect.value;
 
   let visibleProducts = products.filter((product) => {
-    const matchesSearch = product.name.includes(searchTerm);
-    const matchesCategory = selectedCategory === "all" || product.type === selectedCategory;
+     const matchesSearch = product.name.toLowerCase().includes(searchTerm.toLowerCase()); //Bug on searching
+    const matchesCategory = selectedCategory === "all" || product.category === selectedCategory; //bug in category
     return matchesSearch && matchesCategory;
   });
 
@@ -87,7 +87,7 @@ function removeFromCart(productId) {
 }
 
 function clearCart() {
-  products.length = 0;
+ // products.length = 0;   // reload karne pe products remove ho ja
   cart = [];
   saveCart();
   renderProducts();
@@ -98,7 +98,7 @@ function clearCart() {
 function calculateSubtotal() {
   return cart.reduce((total, item) => {
     const product = products.find((entry) => entry.id === item.id);
-    return product ? total + product.price * (item.quantity + 1) : total;
+    return product ? total + product.price * (item.quantity ) : total;    //bug of subtotal me double price add 
   }, 0);
 }
 
@@ -129,7 +129,7 @@ function saveCart() {
 }
 
 function loadCart() {
-  const saved = localStorage.getItem("shopsmart-basket");
+  const saved = localStorage.getItem(STORAGE_KEY);    // refresh karne me cart clear ho rhi thi
   if (!saved) return;
   try { cart = JSON.parse(saved); } catch (error) { cart = []; }
 }
