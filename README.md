@@ -22,3 +22,4 @@ No Node.js, npm, database, internet connection or setup is required.
 
 ## Competition task
 Test the application and fix the functionality that does not behave as expected. The complete application code is already present in `script.js`; only a small number of logic lines have intentional mistakes.
+"# buggy-shop_Debbuged_by_sanskriti" 
